@@ -9,6 +9,39 @@ $(function(){
     let odkryte = [];
     let blokadaKlikania = false;
 
+    function pokazNajlepszyWynik(liczbaKart) {
+        let zapisaneRuchy = localStorage.getItem("ruchy - "+liczbaKart);
+        let zapisanyCzas = localStorage.getItem("czas - "+liczbaKart);
+
+        if(zapisaneRuchy===null){
+            $("#najlepszy").text("Najlepszy wynik: -");
+        }else {
+            $("#najlepszy").text("Najlepszy wynik: "+zapisaneRuchy+" ruchów, "+ zapisanyCzas+" s");
+        }
+    }
+    function zapiszNajlepszyRekord(liczbaKart) {
+        let zapisaneRuchy = localStorage.getItem("ruchy - "+liczbaKart);
+        let zapisanyCzas = localStorage.getItem("czas - "+liczbaKart);
+       
+        if(zapisaneRuchy===null){
+            localStorage.setItem("ruchy - "+liczbaKart,licznikRuchow);
+            localStorage.setItem("czas - "+liczbaKart,sekundy);
+            pokazNajlepszyWynik(liczbaKart);
+            return;
+        }
+        let stareRuchy = Number(zapisaneRuchy);
+        let staryCzas = Number(zapisanyCzas);
+
+        if(licznikRuchow<stareRuchy){
+             localStorage.setItem("ruchy - "+liczbaKart,licznikRuchow);
+            localStorage.setItem("czas - "+liczbaKart,sekundy);
+            pokazNajlepszyWynik(liczbaKart);
+        } else if(licznikRuchow===stareRuchy&&sekundy<staryCzas) {
+            localStorage.setItem("ruchy - "+liczbaKart,licznikRuchow);
+            localStorage.setItem("czas - "+liczbaKart,sekundy);
+            pokazNajlepszyWynik(liczbaKart);
+        }
+    }
     function stopStoper() {
         clearInterval(stoper);
         stoper = null;
@@ -47,7 +80,7 @@ $(function(){
                 if(blokadaKlikania) {
                     return;
                 }
-
+ 
                 let kliknieta = $(this);
 
                 if(kliknieta.hasClass("odkryta")) {
@@ -80,6 +113,7 @@ $(function(){
                         if($(".karta.dopasowana").length === liczbaKart) {
                             stopStoper();
                             $("#komunikat").text("WYGRANA! Wykonane ruchy: " + licznikRuchow + ", czas: " + sekundy + "s");
+                            zapiszNajlepszyRekord(liczbaKart);
                         }
                     } else {
                         blokadaKlikania = true;
@@ -96,7 +130,7 @@ $(function(){
             plansza.append(karta);
         }
     }
-
+    
     wybranyPoziom.on("change", nowaGra);
     $("#nowa-gra").on("click", nowaGra);
     nowaGra();
