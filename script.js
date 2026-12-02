@@ -9,14 +9,21 @@ $(function(){
     let odkryte = [];
     let blokadaKlikania = false;
 
-    function pokazNajlepszyWynik(liczbaKart) {
-        let zapisaneRuchy = localStorage.getItem("ruchy - "+liczbaKart);
-        let zapisanyCzas = localStorage.getItem("czas - "+liczbaKart);
+    function pokazNajlepszyWynik(nazwaPoziomu) {
+        let zapisaneRuchy = localStorage.getItem("ruchy - " + nazwaPoziomu);
+        let zapisanyCzas = localStorage.getItem("czas - " + nazwaPoziomu);
 
-        if(zapisaneRuchy===null){
-            $("#najlepszy").text("Najlepszy wynik: -");
-        }else {
-            $("#najlepszy").text("Najlepszy wynik: "+zapisaneRuchy+" ruchów, "+ zapisanyCzas+" s");
+        let etykietaPoziomu = "trudny";
+        if(nazwaPoziomu === "prosty") {
+            etykietaPoziomu = "łatwy";
+        } else if(nazwaPoziomu === "sredni") {
+            etykietaPoziomu = "średni";
+        }
+
+        if(zapisaneRuchy === null) {
+            $("#najlepszy").text("Najlepszy wynik (" + etykietaPoziomu + "): -");
+        } else {
+            $("#najlepszy").text("Najlepszy wynik (" + etykietaPoziomu + "): " + zapisaneRuchy + " ruchów, " + zapisanyCzas + " s");
         }
     }
     function zapiszNajlepszyRekord(liczbaKart) {
@@ -60,6 +67,7 @@ $(function(){
         plansza.empty();
 
         const liczbaKart = Number($("#poziom").val());
+        pokazNajlepszyWynik(liczbaKart);
         plansza.removeClass("kolumny4 kolumny5");
         if(liczbaKart === 20) {
             plansza.addClass("kolumny5");
