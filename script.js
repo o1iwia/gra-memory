@@ -1,6 +1,4 @@
 $(function(){
-    const plansza = $("#plansza");
-    const wybranyPoziom = $("#poziom");
     const symbole = ["🍎", "🍇", "🍓", "🍒", "🍋", "🍉", "🥝", "🍑", "🍍", "🥥"];
     let stoper = null;
     let sekundy = 0;
@@ -64,15 +62,15 @@ $(function(){
         $("#ruchy").text(0);
         $("#czas").text(0);
         $("#komunikat").text("");
-        plansza.empty();
+        $("#plansza").empty();
 
         const liczbaKart = Number($("#poziom").val());
         pokazNajlepszyWynik(liczbaKart);
-        plansza.removeClass("kolumny4 kolumny5");
+        $("#plansza").removeClass("kolumny4 kolumny5");
         if(liczbaKart === 20) {
-            plansza.addClass("kolumny5");
+            $("#plansza").addClass("kolumny5");
         } else {
-            plansza.addClass("kolumny4");
+            $("#plansza").addClass("kolumny4");
         }
 
         let wybraneKarty = symbole.slice(0, liczbaKart/2);
@@ -135,11 +133,11 @@ $(function(){
                 }
             });
 
-            plansza.append(karta);
+             $("#plansza").append(karta);
         }
     }
     
-    wybranyPoziom.on("change", nowaGra);
+    $("#poziom").on("change", nowaGra);
     $("#nowa-gra").on("click", nowaGra);
     nowaGra();
 });
